@@ -1,0 +1,61 @@
+/* style.css — تم صورتی و راست‌چین */
+:root{
+  --pink-100: #ffeef8;
+  --pink-200: #ffcce6;
+  --pink-500: #ff6fa8;
+  --pink-700: #e0488a;
+  --text: #333;
+  --muted: #666;
+  --container: 1100px;
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--pink-100);color:var(--text);line-height:1.5}
+.container{max-width:var(--container);margin:0 auto;padding:20px}
+.site-header{background:linear-gradient(90deg,var(--pink-200),var(--pink-100));border-bottom:1px solid rgba(0,0,0,0.05)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{font-size:1.6rem;margin:0;color:var(--pink-700)}
+.nav a{margin-left:18px;text-decoration:none;color:var(--pink-700);padding:8px;border-radius:8px}
+.nav a.active, .nav a:hover{background:var(--pink-500);color:white}
+
+/* Hero */
+.hero{display:flex;gap:24px;align-items:center;padding:28px 0}
+.hero-text h2{margin:0 0 10px;font-size:1.8rem}
+.hero-text p{margin:0 0 16px;color:var(--muted)}
+.hero-image img{max-width:420px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+
+/* About + features */
+.about{background:white;padding:20px;border-radius:10px;margin-top:20px}
+.features{display:flex;gap:12px;margin-top:18px}
+.feature-card{background:white;padding:18px;border-radius:10px;flex:1;box-shadow:0 6px 18px rgba(0,0,0,0.03);text-align:center}
+
+/* Products grid */
+.products-hero{margin:18px 0}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:40px}
+.product-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,0.05);display:flex;flex-direction:column}
+.product-card img{width:100%;height:160px;object-fit:cover}
+.product-info{padding:12px;flex:1;display:flex;flex-direction:column}
+.product-info h3{margin:0 0 6px;font-size:1.05rem}
+.price{color:var(--pink-700);font-weight:700;margin-bottom:8px}
+.product-desc{flex:1;color:var(--muted);font-size:0.95rem}
+.actions{display:flex;gap:8px;margin-top:12px}
+.btn{background:var(--pink-700);color:white;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+.btn-outline{background:transparent;border:1px solid var(--pink-700);color:var(--pink-700)}
+
+/* Contact */
+.contact-page form{background:white;padding:16px;border-radius:10px;box-shadow:0 8px 18px rgba(0,0,0,0.03);display:flex;flex-direction:column;gap:10px}
+.contact-page label{display:flex;flex-direction:column;font-weight:600}
+.contact-page input, .contact-page textarea{padding:10px;border-radius:8px;border:1px solid #eee}
+
+/* Footer */
+.site-footer{padding:18px 0;text-align:center;color:var(--muted);margin-top:30px}
+
+/* Toast */
+.toast{position:fixed;left:20px;bottom:20px;background:var(--pink-700);color:white;padding:10px 14px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.12);display:none;z-index:999}
+
+/* Responsive */
+@media (max-width:800px){
+  .hero{flex-direction:column-reverse}
+  .header-inner{flex-direction:column;gap:10px;align-items:flex-start}
+}

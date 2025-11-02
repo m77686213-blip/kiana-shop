@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>تماس با ما — فروشگاه کیانا</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">فروشگاه کیانا</h1>
+      <nav class="nav">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="products.html">محصولات</a>
+        <a href="contact.html" class="active">تماس با ما</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container contact-page">
+    <section>
+      <h2>تماس با ما</h2>
+      <p>این فرم به صورت نمایشی است. برای ارسال ایمیل می‌توانید از لینک زیر استفاده کنید:</p>
+      <p><a href="mailto:kiana.shop@example.com">kiana.shop@example.com</a></p>
+
+      <form id="contactForm" onsubmit="event.preventDefault(); showToast('پیام با موفقیت ارسال شد (نمایشی)');">
+        <label>نام و نام خانوادگی
+          <input type="text" name="name" required placeholder="مثلاً سارا">
+        </label>
+        <label>ایمیل
+          <input type="email" name="email" required placeholder="example@mail.com">
+        </label>
+        <label>پیام
+          <textarea name="message" rows="6" required placeholder="متن پیام..."></textarea>
+        </label>
+        <button class="btn" type="submit">ارسال پیام</button>
+      </form>
+
+      <div class="socials">
+        <h4>شبکه‌های اجتماعی (نمایشی)</h4>
+        <p><strong>اینستاگرام:</strong> <a href="#">@kiana.shop</a></p>
+        <p><strong>تلگرام:</strong> <a href="#">@kiana_shop</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© ۱۴۰۳ فروشگاه کیانا — سایت نمایشی پروژه</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

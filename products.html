@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>محصولات — فروشگاه کیانا</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">فروشگاه کیانا</h1>
+      <nav class="nav">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="products.html" class="active">محصولات</a>
+        <a href="contact.html">تماس با ما</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="products-hero">
+      <h2>محصولات</h2>
+      <p>در اینجا مجموعه‌ای از لوازم‌التحریر محبوب را می‌بینید. (تمامی اطلاعات نمایشی است)</p>
+    </section>
+
+    <section class="products-grid" id="productsGrid">
+      <!-- کارت‌های محصول با JavaScript تولید می‌شوند -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© ۱۴۰۳ فروشگاه کیانا — سایت نمایشی پروژه</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script src="js/script.js"></script>
+  <script>
+    // آرایه محصولات (۱۵ محصول)
+    const products = [
+      { id:1, name:"مداد نوکی 0.5 میلی‌متری", price: "۱۸,۵۰۰ تومان", img:"https://images.unsplash.com/photo-1582738417733-3f9f0c1e2f64?auto=format&fit=crop&w=600&q=60" },
+      { id:2, name:"خودکار آبی پارکر (نمایشی)", price: "۴۵,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1523475496153-3d6ccf5f0136?auto=format&fit=crop&w=600&q=60" },
+      { id:3, name:"دفتر ۶۰ برگ سیمی", price: "۳۲,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=60" },
+      { id:4, name:"پاک‌کن نرم", price: "۸,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1542345812-d98b5cd6cf98?auto=format&fit=crop&w=600&q=60" },
+      { id:5, name:"مداد رنگی ۱۲ رنگ", price: "۶۵,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=60" },
+      { id:6, name:"ماژیک هایلایتر ۴ رنگ", price: "۲۸,۵۰۰ تومان", img:"https://images.unsplash.com/photo-1529473814995-df0a3e2d5f1c?auto=format&fit=crop&w=600&q=60" },
+      { id:7, name:"قیچی کلاسیک ۱۵ سانت", price: "۱۹,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1596443573497-6b497b9d6b0a?auto=format&fit=crop&w=600&q=60" },
+      { id:8, name:"خط‌کش فلزی ۳۰ سانت", price: "۱۴,۵۰۰ تومان", img:"https://images.unsplash.com/photo-1526318472351-c75fcf070b8b?auto=format&fit=crop&w=600&q=60" },
+      { id:9, name:"ست هندسه (گونیادر، پرگار)", price: "۷۵,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1569376085876-8bf1f79ee1d6?auto=format&fit=crop&w=600&q=60" },
+      { id:10, name:"چسب ماتیکی کوچک", price: "۱۲,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1586201375756-2f10a86a9f1b?auto=format&fit=crop&w=600&q=60" },
+      { id:11, name:"تقویم رومیزی ۱۴۰۴", price: "۴۰,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1603386321913-6f9f9a3f6d1d?auto=format&fit=crop&w=600&q=60" },
+      { id:12, name:"کاغذ یادداشت چسبی", price: "۱۶,۵۰۰ تومان", img:"https://images.unsplash.com/photo-1581276879432-15a6b5a0f0d7?auto=format&fit=crop&w=600&q=60" },
+      { id:13, name:"کیف لوازم‌التحریر پارچه‌ای", price: "۸۵,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1589652717521-7dbf1b9c5d13?auto=format&fit=crop&w=600&q=60" },
+      { id:14, name:"دفتر یادداشت جلد چرمی", price: "۱۲۵,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=60" },
+      { id:15, name:"پاکت نگهداری مداد و خودکار", price: "۲۲,۰۰۰ تومان", img:"https://images.unsplash.com/photo-1554774853-bb3c3b5d7f46?auto=format&fit=crop&w=600&q=60" }
+    ];
+
+    const grid = document.getElementById("productsGrid");
+    products.forEach(p => {
+      const card = document.createElement("article");
+      card.className = "product-card";
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.name}">
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p class="price">${p.price}</p>
+          <p class="product-desc">توضیح کوتاه درباره‌ی محصول. (نمایشی)</p>
+          <div class="actions">
+            <button class="btn btn-outline" onclick="showToast('محصول "${p.name}" به سبد اضافه شد (نمایشی)')">افزودن به سبد</button>
+            <button class="btn" onclick="showDetails(${p.id})">جزئیات</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    function showDetails(id){
+      const p = products.find(x => x.id === id);
+      if(!p) return;
+      alert('محصول: '+p.name + "\nقیمت: " + p.price + "\n\nاین پنجره صرفاً نمایشی است.');
+    }
+  </script>
+</body>
+</html>
